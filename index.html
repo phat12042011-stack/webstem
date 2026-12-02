@@ -8,7 +8,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- [THAY FONT CHỮ TẠI ĐÂY]: Đổi tên font trong link Google Fonts và cập nhật tailwind.config bên dưới -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +17,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
-        // [CẤU HÌNH FONT CHỮ]: sans = chữ nội dung, display = tiêu đề, mono = mã kỹ thuật/số liệu
         tailwind.config = {
             theme: {
                 extend: {
@@ -30,7 +29,6 @@
             }
         }
 
-        // [DỰ PHÒNG SƠ ĐỒ MẠCH]: Tự động vẽ SVG nếu ảnh sơ đồ nối dây không tải được
         function renderWiringDiagramFallback(imgEl) {
             if (!imgEl || imgEl.dataset.fallbackApplied) return;
             imgEl.dataset.fallbackApplied = '1';
@@ -62,7 +60,6 @@
     </script>
 
     <style>
-        /* [CHỐNG TRÀN NGANG MOBILE]: Giữ max-width 100% và overflow-x hidden để màn hình dọc không bị lệch */
         html, body {
             max-width: 100%;
             width: 100%;
@@ -76,7 +73,135 @@
             max-width: 100%;
         }
 
-        /* [NỀN ISOMETRIC]: Lưới phối cảnh nhẹ trên nền trắng */
+        /* =====================================================================
+           HIỆU ỨNG CHỮ ANIMATION (ROBOTICS / AI KINETIC TYPOGRAPHY)
+           ===================================================================== */
+        
+        /* 1. Gradient ánh sáng chạy mượt trên tiêu đề chính */
+        @keyframes gradientTextFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .anim-gradient-text {
+            background: linear-gradient(90deg, #2563EB, #06B6D4, #4F46E5, #0284C7, #2563EB);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientTextFlow 5s ease infinite;
+        }
+
+        /* 2. Con trỏ nhấp nháy kiểu Terminal AI */
+        @keyframes terminalBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .anim-cursor::after {
+            content: '_';
+            color: #06B6D4;
+            font-weight: 800;
+            margin-left: 2px;
+            animation: terminalBlink 1s infinite;
+        }
+
+        /* 3. Hiệu ứng chữ trượt lên theo từng cụm từ (Hero Title) */
+        @keyframes wordSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(28px) skewY(2deg);
+                filter: blur(6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) skewY(0deg);
+                filter: blur(0);
+            }
+        }
+
+        .word-reveal {
+            display: inline-block;
+            opacity: 0;
+            animation: wordSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* 4. Hiệu ứng quét sáng đường gạch chân tiêu đề mục */
+        @keyframes laserLineExpand {
+            0% { transform: scaleX(0); opacity: 0; }
+            100% { transform: scaleX(1); opacity: 1; }
+        }
+
+        .heading-laser-bar {
+            position: relative;
+            display: inline-block;
+        }
+
+        .heading-laser-bar::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 64px;
+            height: 3.5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #2563EB, #06B6D4);
+            transform-origin: left center;
+            transform: scaleX(0);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .is-visible .heading-laser-bar::after {
+            transform: scaleX(1);
+        }
+
+        /* 5. Hiệu ứng Scroll Reveal cho các đoạn văn & thẻ nội dung */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-text.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 6. Hiệu ứng chữ phát sáng nhịp mạch điện tử (Badge / Telemetry) */
+        @keyframes cyberBadgePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.25); }
+            50% { box-shadow: 0 0 12px 2px rgba(6, 182, 212, 0.35); }
+        }
+
+        .anim-cyber-badge {
+            animation: cyberBadgePulse 2.8s infinite ease-in-out;
+        }
+
+        /* 7. Hiệu ứng hover chữ nhảy nhẹ trên menu & thẻ */
+        .nav-link-anim {
+            position: relative;
+        }
+        .nav-link-anim::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #2563EB, #06B6D4);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.28s ease;
+        }
+        .nav-link-anim:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* =====================================================================
+           GIAO DIỆN 3D & NỀN ISOMETRIC GỐC
+           ===================================================================== */
         .iso-surface-bg {
             background-color: #F8FAFC;
             background-image:
@@ -91,7 +216,6 @@
             transform-style: preserve-3d;
         }
 
-        /* [THẺ NỔI 3D]: Chỉnh đổ bóng & viền tại đây */
         .clay-card-3d {
             background: linear-gradient(165deg, #FFFFFF 0%, #F8FAFC 100%);
             border: 1px solid #CBD5E1;
@@ -111,6 +235,14 @@
                     0 4px 0 #BFDBFE,
                     inset 0 1px 0 #FFFFFF;
             }
+            .clay-card-3d:hover .card-title-anim {
+                color: #1D4ED8;
+                transform: translateX(3px);
+            }
+        }
+
+        .card-title-anim {
+            transition: color 0.25s ease, transform 0.25s ease;
         }
 
         .clay-card-cyan {
@@ -130,9 +262,12 @@
                     0 4px 0 #A5F3FC,
                     inset 0 1px 0 #FFFFFF;
             }
+            .clay-card-cyan:hover .card-title-anim {
+                color: #0E7490;
+                transform: translateX(3px);
+            }
         }
 
-        /* [HUY HIỆU & NÚT BẤM 3D] */
         .clay-badge-3d {
             box-shadow: 0 3px 0 rgba(30, 58, 138, 0.28), 0 8px 16px -6px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
             transition: transform 0.22s ease;
@@ -193,7 +328,6 @@
             box-shadow: 0 3px 0 #0F172A, inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
-        /* Nhãn chỉ dẫn kỹ thuật */
         .editorial-callout {
             display: inline-flex;
             align-items: center;
@@ -207,6 +341,12 @@
             font-size: 10.5px;
             font-weight: 700;
             color: #0F172A;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .editorial-callout:hover {
+            transform: translateY(-2px);
+            border-color: #3B82F6;
         }
 
         .editorial-dot {
@@ -222,7 +362,6 @@
             box-shadow: 0 14px 32px -18px rgba(15, 23, 42, 0.16), inset 0 1px 0 #FFFFFF;
         }
 
-        /* [ĐƯỜNG ỐNG TÍN HIỆU 3D]: Hiệu ứng chuyển động luồng dữ liệu */
         @keyframes signalFlowDash {
             to { stroke-dashoffset: -28; }
         }
@@ -236,7 +375,6 @@
             animation-play-state: paused;
         }
 
-        /* Chế độ Poster thuyết trình */
         body.poster-mode .no-poster { display: none !important; }
         body.poster-mode #poster-exit-bar { display: flex !important; }
         body.poster-mode section { padding-top: 2rem !important; padding-bottom: 2rem !important; }
@@ -252,7 +390,7 @@
 
     <!-- Thanh thoát chế độ Poster Thuyết Trình -->
     <div id="poster-exit-bar" class="hidden fixed bottom-5 right-5 z-50 items-center gap-3 bg-slate-900/95 text-white px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700">
-        <span class="font-mono text-xs text-cyan-300 font-semibold">CHẾ ĐỘ POSTER THUYẾT TRÌNH</span>
+        <span class="font-mono text-xs text-cyan-300 font-semibold anim-cursor">CHẾ ĐỘ POSTER THUYẾT TRÌNH</span>
         <button id="btn-exit-poster" type="button" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition cursor-pointer">
             Thoát chế độ Poster
         </button>
@@ -262,28 +400,27 @@
     <nav class="no-poster sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-3">
-                <a href="#top" class="flex items-center gap-2.5 shrink-0 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-sm clay-badge-3d shrink-0">
+                <a href="#top" class="flex items-center gap-2.5 shrink-0 min-w-0 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-sm clay-badge-3d shrink-0 group-hover:rotate-6 transition-transform">
                         <i class="fa-solid fa-robot text-sm"></i>
                     </div>
                     <div class="leading-tight truncate">
-                        <!-- [THAY TÊN DỰ ÁN GỌN Ở NAVBAR] -->
-                        <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-slate-900 block truncate">
+                        <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-slate-900 block truncate scramble-text" data-text="STEM // XE TỰ HÀNH AI">
                             STEM // XE TỰ HÀNH AI
                         </span>
-                        <span class="font-mono text-[10px] text-cyan-700 font-semibold hidden sm:block">
+                        <span class="font-mono text-[10px] text-cyan-700 font-semibold hidden sm:block anim-cursor">
                             DÒ LINE &amp; TRÁNH VẬT CẢN
                         </span>
                     </div>
                 </a>
 
                 <div class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
-                    <a href="#muc-tieu" class="hover:text-blue-600 transition">1. Mục tiêu</a>
-                    <a href="#bo-phan" class="hover:text-blue-600 transition">2. Bộ phận chính</a>
-                    <a href="#quy-trinh" class="hover:text-blue-600 transition">3. Quy trình</a>
-                    <a href="#nguyen-ly" class="hover:text-blue-600 transition">4. Lịch sử &amp; Nguyên lý</a>
-                    <a href="#y-nghia" class="hover:text-blue-600 transition">5. Ý nghĩa</a>
-                    <a href="#mo-phong" class="hover:text-cyan-700 transition">Sa bàn</a>
+                    <a href="#muc-tieu" class="nav-link-anim hover:text-blue-600 transition">1. Mục tiêu</a>
+                    <a href="#bo-phan" class="nav-link-anim hover:text-blue-600 transition">2. Bộ phận chính</a>
+                    <a href="#quy-trinh" class="nav-link-anim hover:text-blue-600 transition">3. Quy trình</a>
+                    <a href="#nguyen-ly" class="nav-link-anim hover:text-blue-600 transition">4. Lịch sử &amp; Nguyên lý</a>
+                    <a href="#y-nghia" class="nav-link-anim hover:text-blue-600 transition">5. Ý nghĩa</a>
+                    <a href="#mo-phong" class="nav-link-anim hover:text-cyan-700 transition">Sa bàn</a>
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
@@ -318,26 +455,32 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
                 <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
-                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs">
-                        <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                        <span class="font-mono text-xs font-bold text-slate-800 tracking-wide">
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs anim-cyber-badge">
+                        <span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
+                        <span class="font-mono text-xs font-bold text-slate-800 tracking-wide scramble-text" data-text="Lĩnh vực: Khoa học – Công nghệ – Kỹ thuật – Toán học (STEM / Robotics)">
                             Lĩnh vực: Khoa học – Công nghệ – Kỹ thuật – Toán học (STEM / Robotics)
                         </span>
                     </div>
 
+                    <!-- TIÊU ĐỀ CHÍNH VỚI HIỆU ỨNG CHỮ ĐỘNG KINETIC + GRADIENT FLOW -->
                     <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-                        XE TỰ HÀNH THÔNG MINH
-                    <br>
-                        <span class="block mt-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 bg-clip-text text-transparent">
-                            TRÁNH VẬT CẢN &amp; DÒ LINE
+                        <span class="block">
+                            <span class="word-reveal" style="animation-delay: 0.05s;">XE</span>
+                            <span class="word-reveal" style="animation-delay: 0.14s;">TỰ</span>
+                            <span class="word-reveal" style="animation-delay: 0.23s;">HÀNH</span>
+                            <span class="word-reveal" style="animation-delay: 0.32s;">THÔNG</span>
+                            <span class="word-reveal" style="animation-delay: 0.41s;">MINH</span>
+                        </span>
+                        <span class="block mt-1.5 word-reveal" style="animation-delay: 0.52s;">
+                            <span class="anim-gradient-text anim-cursor">TRÁNH VẬT CẢN &amp; DÒ LINE</span>
                         </span>
                     </h1>
 
-                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        Mô hình robot tự hành ứng dụng cảm biến siêu âm, cảm biến hồng ngoại TCRT-5000L, vi điều khiển Arduino Mega 2560, mạch cầu H L298N và thuật toán hợp nhất dữ liệu cảm biến (Sensor Fusion).
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 word-reveal" style="animation-delay: 0.65s;">
+                        Mô hình robot tự hành ứng dụng cảm biến siêu âm, cảm biến hồng ngoại dò đường TCRT-5000L, vi điều khiển Arduino Mega 2560, mạch cầu H L298N và thuật toán hợp nhất dữ liệu cảm biến (Sensor Fusion).
                     </p>
 
-                    <div class="no-poster flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                    <div class="no-poster flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1 word-reveal" style="animation-delay: 0.78s;">
                         <a href="#mo-phong" class="btn-3d-primary px-6 py-3 rounded-2xl text-white font-bold text-sm inline-flex items-center gap-2">
                             <i class="fa-solid fa-play text-xs"></i>
                             <span>Thử Nghiệm Sa Bàn 3D</span>
@@ -348,23 +491,23 @@
                         </a>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-3 border-t border-slate-200/80">
-                        <span class="editorial-callout"><span class="editorial-dot bg-blue-600"></span>MEGA-2560</span>
-                        <span class="editorial-callout"><span class="editorial-dot bg-rose-500"></span>L298N</span>
-                        <span class="editorial-callout"><span class="editorial-dot bg-cyan-600"></span>HC-SR04</span>
-                        <span class="editorial-callout"><span class="editorial-dot bg-indigo-600"></span>TCRT-5000L</span>
-                        <span class="editorial-callout"><span class="editorial-dot bg-emerald-600"></span>3S/4S → 12V</span>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-3 border-t border-slate-200/80 word-reveal" style="animation-delay: 0.9s;">
+                        <span class="editorial-callout"><span class="editorial-dot bg-blue-600 animate-pulse"></span>MEGA-2560</span>
+                        <span class="editorial-callout"><span class="editorial-dot bg-rose-500 animate-pulse"></span>L298N</span>
+                        <span class="editorial-callout"><span class="editorial-dot bg-cyan-600 animate-pulse"></span>HC-SR04</span>
+                        <span class="editorial-callout"><span class="editorial-dot bg-indigo-600 animate-pulse"></span>TCRT-5000L</span>
+                        <span class="editorial-callout"><span class="editorial-dot bg-emerald-600 animate-pulse"></span>3S/4S → 12V</span>
                     </div>
                 </div>
 
-                <!-- [MINH HỌA 3D ISOMETRIC TỔNG THỂ XE]: Chỉnh hình dạng & màu khối 3D trong SVG -->
+                <!-- MÔ HÌNH XE TỰ HÀNH THỰC TẾ -->
                 <div class="lg:col-span-6">
                     <div class="clay-card-3d rounded-3xl p-4 sm:p-5">
                         <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200/80 gap-2">
-                            <span class="font-mono text-xs font-bold text-indigo-700 uppercase tracking-wider truncate">
+                            <span class="font-mono text-xs font-bold text-indigo-700 uppercase tracking-wider truncate scramble-text" data-text="MÔ HÌNH XE TỰ HÀNH THỰC TẾ">
                                 <i class="fa-solid fa-cube mr-1.5"></i>MÔ HÌNH XE TỰ HÀNH THỰC TẾ
                             </span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-mono text-[11px] font-bold shrink-0">
+                            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-mono text-[11px] font-bold shrink-0 anim-cyber-badge">
                                 4WD • PWM 150
                             </span>
                         </div>
@@ -376,7 +519,6 @@
                                 <span class="editorial-callout"><span class="editorial-dot bg-amber-500"></span>4 Động cơ vàng</span>
                             </div>
 
-                            <!-- Thay thế SVG bằng hình ảnh thực tế -->
                             <div class="relative w-full aspect-[14/10] rounded-xl overflow-hidden bg-white flex items-center justify-center">
                                 <img 
                                     src="4c1ad465-a536-4828-9f56-591c8887440f.png" 
@@ -393,252 +535,254 @@
     </header>
 
     <!-- MỤC 1 – MỤC TIÊU -->
-    <!-- MỤC 1 – MỤC TIÊU -->
-<section id="muc-tieu" class="py-12 sm:py-16 bg-white border-b border-slate-200/80 scene-3d">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-8">
-            <span class="font-mono text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider">PHẦN 01 // MỤC TIÊU LIÊN MÔN</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight">1. MỤC TIÊU</h2>
+    <section id="muc-tieu" class="py-12 sm:py-16 bg-white border-b border-slate-200/80 scene-3d">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-8 reveal-text">
+                <span class="font-mono text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider scramble-on-scroll" data-text="PHẦN 01 // MỤC TIÊU LIÊN MÔN">PHẦN 01 // MỤC TIÊU LIÊN MÔN</span>
+                <br>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight heading-laser-bar">1. MỤC TIÊU</h2>
+            </div>
+
+            <div class="clay-card-3d rounded-2xl p-6 sm:p-7 mb-6 border-l-4 border-l-blue-600 bg-white shadow-sm reveal-text">
+                <p class="text-slate-700 text-base sm:text-[20px] leading-relaxed">
+                    Giúp học sinh hiểu và vận dụng kiến thức liên môn Vật lý, Tin học, Công nghệ và Toán học một cách trực quan; nắm vững nguyên lý hoạt động của cảm biến siêu âm, cảm biến hồng ngoại dò đường, mạch điều khiển động cơ và thuật toán điều khiển thông minh (AI). Thông qua việc thiết kế, đấu nối mạch điện và lập trình mô hình xe tự hành, học sinh phát triển tư duy sáng tạo, kỹ năng quan sát, phân tích và giải quyết vấn đề, từ đó ứng dụng công nghệ tự động hóa vào thực tiễn đời sống.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+                <div class="clay-card-3d rounded-2xl p-5 sm:p-6 h-full flex flex-col bg-white border border-slate-200/80 shadow-sm reveal-text" style="transition-delay: 0.05s;">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center mb-3.5 clay-badge-3d shrink-0">
+                        <i class="fa-solid fa-wave-square text-base"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-900 text-lg mb-1.5 leading-snug card-title-anim">Vật lý (S &amp; IR)</h3>
+                    <p class="text-slate-600 text-sm sm:text-[17px] leading-relaxed">
+                        Nguyên lý sóng siêu âm phản xạ đo khoảng cách và quang học hồng ngoại TCRT-5000L.
+                    </p>
+                </div>
+
+                <div class="clay-card-3d clay-card-cyan rounded-2xl p-5 sm:p-6 h-full flex flex-col bg-white border border-slate-200/80 shadow-sm reveal-text" style="transition-delay: 0.15s;">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white flex items-center justify-center mb-3.5 clay-badge-cyan shrink-0">
+                        <i class="fa-solid fa-microchip text-base"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-900 text-lg mb-1.5 leading-snug card-title-anim">Tin học &amp; AI Logic</h3>
+                    <p class="text-slate-600 text-sm sm:text-[17px] leading-relaxed">
+                        Lập trình nhúng trên Arduino Mega, hợp nhất cảm biến và ra quyết định tránh vật cản.
+                    </p>
+                </div>
+
+                <div class="clay-card-3d rounded-2xl p-5 sm:p-6 h-full flex flex-col bg-white border border-slate-200/80 shadow-sm reveal-text" style="transition-delay: 0.25s;">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-700 text-white flex items-center justify-center mb-3.5 clay-badge-3d shrink-0">
+                        <i class="fa-solid fa-gears text-base"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-900 text-lg mb-1.5 leading-snug card-title-anim">Công nghệ &amp; Mạch</h3>
+                    <p class="text-slate-600 text-sm sm:text-[17px] leading-relaxed">
+                        Đấu nối mạch cầu H L298, công tắc On/Off và cơ cấu 4 động cơ giảm tốc.
+                    </p>
+                </div>
+
+                <div class="clay-card-3d clay-card-cyan rounded-2xl p-5 sm:p-6 h-full flex flex-col bg-white border border-slate-200/80 shadow-sm reveal-text" style="transition-delay: 0.35s;">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-600 text-white flex items-center justify-center mb-3.5 clay-badge-cyan shrink-0">
+                        <i class="fa-solid fa-compass-drafting text-base"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-900 text-lg mb-1.5 leading-snug card-title-anim">Toán học &amp; Tối ưu</h3>
+                    <p class="text-slate-600 text-sm sm:text-[17px] leading-relaxed">
+                        Tính toán ngưỡng khoảng cách, điều chỉnh độ lệch bám làn và quỹ đạo né tránh tối ưu.
+                    </p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="clay-card-3d rounded-2xl p-6 sm:p-7 mb-6 border-l-4 border-l-blue-600 bg-white shadow-sm">
-            <p class="text-slate-700 text-base sm:text-[20px] leading-relaxed">
-                Giúp học sinh hiểu và vận dụng kiến thức liên môn Vật lý, Tin học, Công nghệ và Toán học một cách trực quan; nắm vững nguyên lý hoạt động của cảm biến siêu âm, cảm biến hồng ngoại dò đường, mạch điều khiển động cơ và thuật toán điều khiển thông minh (AI). Thông qua việc thiết kế, đấu nối mạch điện và lập trình mô hình xe tự hành, học sinh phát triển tư duy sáng tạo, kỹ năng quan sát, phân tích và giải quyết vấn đề, từ đó ứng dụng công nghệ tự động hóa vào thực tiễn đời sống.
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            <div class="clay-card-3d rounded-2xl p-5 sm:p-6 h-full flex flex-col bg-white border border-slate-200/80 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center mb-3.5 clay-badge-3d shrink-0">
-                    <i class="fa-solid fa-wave-square text-base"></i>
-                </div>
-                <h3 class="font-display font-bold text-slate-900 text-lg mb-1.5 leading-snug">Vật lý (S &amp; IR)</h3>
-                <p class="text-slate-600 text-sm sm:text-[17px] leading-relaxed">
-                    Nguyên lý sóng siêu âm phản xạ đo khoảng cách và quang học hồng ngoại TCRT-5000L.
-                </p>
-            </div>
-
-            <div class="clay-card-3d clay-card-cyan rounded-2xl p-5 sm:p-6 h-full flex flex-col bg-white border border-slate-200/80 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white flex items-center justify-center mb-3.5 clay-badge-cyan shrink-0">
-                    <i class="fa-solid fa-microchip text-base"></i>
-                </div>
-                <h3 class="font-display font-bold text-slate-900 text-lg mb-1.5 leading-snug">Tin học &amp; AI Logic</h3>
-                <p class="text-slate-600 text-sm sm:text-[17px] leading-relaxed">
-                    Lập trình nhúng trên Arduino Mega, hợp nhất cảm biến và ra quyết định tránh vật cản.
-                </p>
-            </div>
-
-            <div class="clay-card-3d rounded-2xl p-5 sm:p-6 h-full flex flex-col bg-white border border-slate-200/80 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-700 text-white flex items-center justify-center mb-3.5 clay-badge-3d shrink-0">
-                    <i class="fa-solid fa-gears text-base"></i>
-                </div>
-                <h3 class="font-display font-bold text-slate-900 text-lg mb-1.5 leading-snug">Công nghệ &amp; Mạch</h3>
-                <p class="text-slate-600 text-sm sm:text-[17px] leading-relaxed">
-                    Đấu nối mạch cầu H L298, công tắc On/Off và cơ cấu 4 động cơ giảm tốc.
-                </p>
-            </div>
-
-            <div class="clay-card-3d clay-card-cyan rounded-2xl p-5 sm:p-6 h-full flex flex-col bg-white border border-slate-200/80 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-600 text-white flex items-center justify-center mb-3.5 clay-badge-cyan shrink-0">
-                    <i class="fa-solid fa-compass-drafting text-base"></i>
-                </div>
-                <h3 class="font-display font-bold text-slate-900 text-lg mb-1.5 leading-snug">Toán học &amp; Tối ưu</h3>
-                <p class="text-slate-600 text-sm sm:text-[17px] leading-relaxed">
-                    Tính toán ngưỡng khoảng cách, điều chỉnh độ lệch bám làn và quỹ đạo né tránh tối ưu.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-    <!-- MỤC 2 – CÁC BỘ PHẬN CHÍNH (4 KHUNG ẢNH MINH HỌA TRÊN POSTER) -->
+    <!-- MỤC 2 – CÁC BỘ PHẬN CHÍNH -->
     <section id="bo-phan" class="py-12 sm:py-16 iso-surface-bg border-b border-slate-200/80 scene-3d">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-8">
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">2. CÁC BỘ PHẬN CHÍNH</h2>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-8 reveal-text">
+                <span class="font-mono text-xs sm:text-sm font-bold text-cyan-700 uppercase tracking-wider scramble-on-scroll" data-text="PHẦN 02 // CẤU TRÚC PHẦN CỨNG">PHẦN 02 // CẤU TRÚC PHẦN CỨNG</span>
+                <br>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight heading-laser-bar">2. CÁC BỘ PHẬN CHÍNH</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+
+                <!-- #01 -->
+                <div class="clay-card-3d rounded-2xl overflow-hidden flex flex-col h-full bg-white border border-slate-200/90 shadow-sm reveal-text" style="transition-delay: 0.05s;" data-part-card="1">
+                    <div class="bg-gradient-to-b from-slate-50 to-slate-100/80 border-b border-slate-200/80 p-4 flex flex-col justify-between relative">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-white text-slate-800 border border-slate-200/90 font-mono text-xs font-bold shadow-2xs">#01</span>
+                        </div>
+
+                        <div data-part-photo="1" class="w-full flex flex-col items-center">
+                            <div class="w-full h-36 sm:h-40 bg-white rounded-xl border border-slate-200/80 p-2.5 flex items-center justify-center overflow-hidden">
+                                <img
+                                    src="dongcovang.png"
+                                    alt="4 động cơ giảm tốc vàng và bánh xe mô hình robot"
+                                    loading="lazy"
+                                    class="w-full h-full object-contain"
+                                    onerror="handlePartPhotoFallback(this, 1)"
+                                >
+                            </div>
+                            <span class="mt-2.5 font-mono text-xs font-semibold text-slate-700 truncate w-full text-center">4 động cơ vàng + 4 bánh xe</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2 leading-snug card-title-anim">1. Hệ thống chuyển động</h3>
+                        <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+                            4 động cơ giảm tốc (động cơ vàng) kết hợp 4 bánh xe giúp xe di chuyển linh hoạt và bám đường tốt.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- #02 -->
+                <div class="clay-card-3d clay-card-cyan rounded-2xl overflow-hidden flex flex-col h-full bg-white border border-slate-200/90 shadow-sm reveal-text" style="transition-delay: 0.15s;" data-part-card="2">
+                    <div class="bg-gradient-to-b from-slate-50 to-slate-100/80 border-b border-slate-200/80 p-4 flex flex-col justify-between relative">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-white text-slate-800 border border-slate-200/90 font-mono text-xs font-bold shadow-2xs">#02</span>
+                        </div>
+
+                        <div data-part-photo="2" class="w-full flex flex-col items-center">
+                            <div class="w-full h-36 sm:h-40 bg-white rounded-xl border border-slate-200/80 overflow-hidden flex items-center justify-center">
+                                <img
+                                    src="Arduino Mega and L298N Boards.png"
+                                    alt="Vi điều khiển Arduino và mạch điều khiển công suất"
+                                    loading="lazy"
+                                    class="w-full h-full object-cover"
+                                    onerror="handlePartPhotoFallback(this, 2)"
+                                >
+                            </div>
+                            <span class="mt-2.5 font-mono text-xs font-semibold text-slate-700 truncate w-full text-center">Arduino Mega + Cầu H L298</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2 leading-snug card-title-anim">2. Bộ xử lý trung tâm &amp; Công suất</h3>
+                        <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+                            Mạch vi điều khiển Arduino Mega kết nối với mạch cầu H L298 để điều khiển tốc độ và chiều quay động cơ.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- #03 -->
+                <div class="clay-card-3d clay-card-cyan rounded-2xl overflow-hidden flex flex-col h-full bg-white border border-slate-200/90 shadow-sm reveal-text" style="transition-delay: 0.25s;" data-part-card="3">
+                    <div class="bg-gradient-to-b from-slate-50 to-slate-100/80 border-b border-slate-200/80 p-4 flex flex-col justify-between relative">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-white text-slate-800 border border-slate-200/90 font-mono text-xs font-bold shadow-2xs">#03</span>
+                        </div>
+
+                        <div data-part-photo="3" class="w-full flex flex-col items-center">
+                            <div class="w-full h-36 sm:h-40 bg-white rounded-xl border border-slate-200/80 overflow-hidden flex items-center justify-center">
+                                <img
+                                    src="Thiết kế chưa có tên.png"
+                                    alt="Cảm biến điện tử siêu âm và hồng ngoại dò đường"
+                                    loading="lazy"
+                                    class="w-full h-full object-cover"
+                                    onerror="handlePartPhotoFallback(this, 3)"
+                                >
+                            </div>
+                            <span class="mt-2.5 font-mono text-xs font-semibold text-slate-700 truncate w-full text-center">Siêu âm + TCRT-5000L</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2 leading-snug card-title-anim">3. Hệ thống cảm biến thông minh</h3>
+                        <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+                            Cảm biến siêu âm đo khoảng cách phát hiện vật cản phía trước và cảm biến hồng ngoại TCRT-5000L nhận diện vạch kẻ đường (dò line).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- #04 -->
+                <div class="clay-card-3d rounded-2xl overflow-hidden flex flex-col h-full bg-white border border-slate-200/90 shadow-sm reveal-text" style="transition-delay: 0.35s;" data-part-card="4">
+                    <div class="bg-gradient-to-b from-slate-50 to-slate-100/80 border-b border-slate-200/80 p-4 flex flex-col justify-between relative">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-white text-slate-800 border border-slate-200/90 font-mono text-xs font-bold shadow-2xs">#04</span>
+                        </div>
+
+                        <div data-part-photo="4" class="w-full flex flex-col items-center">
+                            <div class="w-full h-36 sm:h-40 bg-white rounded-xl border border-slate-200/80 overflow-hidden flex items-center justify-center">
+                                <img
+                                    src="Thiết kế chưa có tên (1).png"
+                                    alt="Hệ thống nguồn pin và mạch ổn áp điều khiển"
+                                    loading="lazy"
+                                    class="w-full h-full object-cover"
+                                    onerror="handlePartPhotoFallback(this, 4)"
+                                >
+                            </div>
+                            <span class="mt-2.5 font-mono text-xs font-semibold text-slate-700 truncate w-full text-center">Pin 3S/4S (12V) • Hạ áp 5V • On/Off</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2 leading-snug card-title-anim">4. Hệ thống nguồn &amp; Điều khiển</h3>
+                        <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+                            Bộ pin 3S/4S (12V) qua mạch hạ áp 5V cấp nguồn ổn định cho vi điều khiển, tích hợp công tắc nguồn On/Off an toàn.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-
-            <!-- [ẢNH BỘ PHẬN #01 - HỆ THỐNG CHUYỂN ĐỘNG]: Thay thuộc tính src="" để đổi ảnh động cơ vàng & bánh xe -->
-            <div class="clay-card-3d rounded-2xl overflow-hidden flex flex-col h-full bg-white border border-slate-200/90 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200" data-part-card="1">
-                <div class="bg-gradient-to-b from-slate-50 to-slate-100/80 border-b border-slate-200/80 p-4 flex flex-col justify-between relative">
-                    <div class="flex items-center justify-between mb-2.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-white text-slate-800 border border-slate-200/90 font-mono text-xs font-bold shadow-2xs">#01</span>
-                    </div>
-
-                    <div data-part-photo="1" class="w-full flex flex-col items-center">
-                        <div class="w-full h-36 sm:h-40 bg-white rounded-xl border border-slate-200/80 p-2.5 flex items-center justify-center overflow-hidden">
-                            <img
-                                src="dongcovang.png"
-                                alt="4 động cơ giảm tốc vàng và bánh xe mô hình robot"
-                                loading="lazy"
-                                class="w-full h-full object-contain"
-                                onerror="handlePartPhotoFallback(this, 1)"
-                            >
-                        </div>
-                        <span class="mt-2.5 font-mono text-xs font-semibold text-slate-700 truncate w-full text-center">4 động cơ vàng + 4 bánh xe</span>
-                    </div>
-                </div>
-
-                <div class="p-5 flex-1 flex flex-col">
-                    <h3 class="font-display text-lg font-bold text-slate-900 mb-2 leading-snug">1. Hệ thống chuyển động</h3>
-                    <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
-                        4 động cơ giảm tốc (động cơ vàng) kết hợp 4 bánh xe giúp xe di chuyển linh hoạt và bám đường tốt.
-                    </p>
-                </div>
-            </div>
-
-            <!-- [ẢNH BỘ PHẬN #02 - BỘ XỬ LÝ TRUNG TÂM & CÔNG SUẤT]: Thay src="" để đổi ảnh Arduino Mega & L298 -->
-            <div class="clay-card-3d clay-card-cyan rounded-2xl overflow-hidden flex flex-col h-full bg-white border border-slate-200/90 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200" data-part-card="2">
-                <div class="bg-gradient-to-b from-slate-50 to-slate-100/80 border-b border-slate-200/80 p-4 flex flex-col justify-between relative">
-                    <div class="flex items-center justify-between mb-2.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-white text-slate-800 border border-slate-200/90 font-mono text-xs font-bold shadow-2xs">#02</span>
-                    </div>
-
-                    <div data-part-photo="2" class="w-full flex flex-col items-center">
-                        <div class="w-full h-36 sm:h-40 bg-white rounded-xl border border-slate-200/80 overflow-hidden flex items-center justify-center">
-                            <img
-                                src="Arduino Mega and L298N Boards.png"
-                                alt="Vi điều khiển Arduino và mạch điều khiển công suất"
-                                loading="lazy"
-                                class="w-full h-full object-cover"
-                                onerror="handlePartPhotoFallback(this, 2)"
-                            >
-                        </div>
-                        <span class="mt-2.5 font-mono text-xs font-semibold text-slate-700 truncate w-full text-center">Arduino Mega + Cầu H L298</span>
-                    </div>
-                </div>
-
-                <div class="p-5 flex-1 flex flex-col">
-                    <h3 class="font-display text-lg font-bold text-slate-900 mb-2 leading-snug">2. Bộ xử lý trung tâm &amp; Công suất</h3>
-                    <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
-                        Mạch vi điều khiển Arduino Mega kết nối với mạch cầu H L298 để điều khiển tốc độ và chiều quay động cơ.
-                    </p>
-                </div>
-            </div>
-
-            <!-- [ẢNH BỘ PHẬN #03 - HỆ THỐNG CẢM BIẾN]: Thay src="" để đổi ảnh cảm biến siêu âm & TCRT-5000L -->
-            <div class="clay-card-3d clay-card-cyan rounded-2xl overflow-hidden flex flex-col h-full bg-white border border-slate-200/90 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200" data-part-card="3">
-                <div class="bg-gradient-to-b from-slate-50 to-slate-100/80 border-b border-slate-200/80 p-4 flex flex-col justify-between relative">
-                    <div class="flex items-center justify-between mb-2.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-white text-slate-800 border border-slate-200/90 font-mono text-xs font-bold shadow-2xs">#03</span>
-                    </div>
-
-                    <div data-part-photo="3" class="w-full flex flex-col items-center">
-                        <div class="w-full h-36 sm:h-40 bg-white rounded-xl border border-slate-200/80 overflow-hidden flex items-center justify-center">
-                            <img
-                                src="Thiết kế chưa có tên.png"
-                                alt="Cảm biến điện tử siêu âm và hồng ngoại dò đường"
-                                loading="lazy"
-                                class="w-full h-full object-cover"
-                                onerror="handlePartPhotoFallback(this, 3)"
-                            >
-                        </div>
-                        <span class="mt-2.5 font-mono text-xs font-semibold text-slate-700 truncate w-full text-center">Siêu âm + TCRT-5000L</span>
-                    </div>
-                </div>
-
-                <div class="p-5 flex-1 flex flex-col">
-                    <h3 class="font-display text-lg font-bold text-slate-900 mb-2 leading-snug">3. Hệ thống cảm biến thông minh</h3>
-                    <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
-                        Cảm biến siêu âm đo khoảng cách phát hiện vật cản phía trước và cảm biến hồng ngoại TCRT-5000L nhận diện vạch kẻ đường (dò line).
-                    </p>
-                </div>
-            </div>
-
-            <!-- [ẢNH BỘ PHẬN #04 - HỆ THỐNG NGUỒN & ĐIỀU KHIỂN]: Thay src="" để đổi ảnh Pin 3S/4S, hạ áp 5V & công tắc -->
-            <div class="clay-card-3d rounded-2xl overflow-hidden flex flex-col h-full bg-white border border-slate-200/90 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200" data-part-card="4">
-                <div class="bg-gradient-to-b from-slate-50 to-slate-100/80 border-b border-slate-200/80 p-4 flex flex-col justify-between relative">
-                    <div class="flex items-center justify-between mb-2.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-white text-slate-800 border border-slate-200/90 font-mono text-xs font-bold shadow-2xs">#04</span>
-                    </div>
-
-                    <div data-part-photo="4" class="w-full flex flex-col items-center">
-                        <div class="w-full h-36 sm:h-40 bg-white rounded-xl border border-slate-200/80 overflow-hidden flex items-center justify-center">
-                            <img
-                                src="Thiết kế chưa có tên (1).png"
-                                alt="Hệ thống nguồn pin và mạch ổn áp điều khiển"
-                                loading="lazy"
-                                class="w-full h-full object-cover"
-                                onerror="handlePartPhotoFallback(this, 4)"
-                            >
-                        </div>
-                        <span class="mt-2.5 font-mono text-xs font-semibold text-slate-700 truncate w-full text-center">Pin 3S/4S (12V) • Hạ áp 5V • On/Off</span>
-                    </div>
-                </div>
-
-                <div class="p-5 flex-1 flex flex-col">
-                    <h3 class="font-display text-lg font-bold text-slate-900 mb-2 leading-snug">4. Hệ thống nguồn &amp; Điều khiển</h3>
-                    <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
-                        Bộ pin 3S/4S (12V) qua mạch hạ áp 5V cấp nguồn ổn định cho vi điều khiển, tích hợp công tắc nguồn On/Off an toàn.
-                    </p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
+    </section>
 
     <!-- MỤC 3 – QUY TRÌNH THỰC HIỆN -->
     <section id="quy-trinh" class="py-12 sm:py-16 bg-white border-b border-slate-200/80 scene-3d">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 reveal-text">
                 <div>
-                    <span class="font-mono text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider">PHẦN 03 // QUY TRÌNH CHẾ TẠO 5 BƯỚC</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">3. QUY TRÌNH THỰC HIỆN</h2>
+                    <span class="font-mono text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider scramble-on-scroll" data-text="PHẦN 03 // QUY TRÌNH CHẾ TẠO 5 BƯỚC">PHẦN 03 // QUY TRÌNH CHẾ TẠO 5 BƯỚC</span>
+                    <br>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 heading-laser-bar">3. QUY TRÌNH THỰC HIỆN</h2>
                 </div>
                 <span class="font-mono text-xs font-semibold text-slate-500">5 BƯỚC • 4 ẢNH MINH HỌA NGANG</span>
             </div>
 
-            <!-- Danh sách 5 bước quy trình gọn đẹp -->
+            <!-- Danh sách 5 bước quy trình -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-7">
-                <div class="clay-card-3d rounded-2xl p-4 flex flex-col">
+                <div class="clay-card-3d rounded-2xl p-4 flex flex-col reveal-text" style="transition-delay: 0.05s;">
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-mono font-bold text-xs flex items-center justify-center mb-3 clay-badge-3d">01</div>
-                    <h3 class="font-display text-sm font-bold text-slate-900 mb-1.5">Chuẩn bị vật liệu</h3>
+                    <h3 class="font-display text-sm font-bold text-slate-900 mb-1.5 card-title-anim">Chuẩn bị vật liệu</h3>
                     <p class="text-slate-700 text-xs leading-relaxed">
                         Khung xe, 4 động cơ giảm tốc vàng, 4 bánh xe, mạch Arduino Mega, mạch điều khiển động cơ L298, cảm biến siêu âm, cảm biến dò line TCRT-5000L, bộ pin 3S/4S (9V), mạch hạ áp 5V, nút nhấn On/Off và dây nối.
                     </p>
                 </div>
 
-                <div class="clay-card-3d clay-card-cyan rounded-2xl p-4 flex flex-col">
+                <div class="clay-card-3d clay-card-cyan rounded-2xl p-4 flex flex-col reveal-text" style="transition-delay: 0.12s;">
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white font-mono font-bold text-xs flex items-center justify-center mb-3 clay-badge-cyan">02</div>
-                    <h3 class="font-display text-sm font-bold text-slate-900 mb-1.5">Thiết kế sơ đồ mạch</h3>
+                    <h3 class="font-display text-sm font-bold text-slate-900 mb-1.5 card-title-anim">Thiết kế sơ đồ mạch</h3>
                     <p class="text-slate-700 text-xs leading-relaxed">
                         Tính toán phân chia nguồn điện (12V cấp cho động cơ, hạ áp xuống 5V nuôi Arduino Mega và cảm biến), vẽ sơ đồ chân kết nối tín hiệu.
                     </p>
                 </div>
 
-                <div class="clay-card-3d rounded-2xl p-4 flex flex-col">
+                <div class="clay-card-3d rounded-2xl p-4 flex flex-col reveal-text" style="transition-delay: 0.19s;">
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-mono font-bold text-xs flex items-center justify-center mb-3 clay-badge-3d">03</div>
-                    <h3 class="font-display text-sm font-bold text-slate-900 mb-1.5">Lắp ráp phần cứng</h3>
+                    <h3 class="font-display text-sm font-bold text-slate-900 mb-1.5 card-title-anim">Lắp ráp phần cứng</h3>
                     <p class="text-slate-700 text-xs leading-relaxed">
                         Cố định 4 động cơ và bánh xe lên khung; lắp đặt cảm biến siêu âm ở đầu xe, cảm biến TCRT-5000 dưới gầm xe; đấu nối mạch L298, mạch hạ áp và nút nhấn On/Off.
                     </p>
                 </div>
 
-                <div class="clay-card-3d clay-card-cyan rounded-2xl p-4 flex flex-col">
+                <div class="clay-card-3d clay-card-cyan rounded-2xl p-4 flex flex-col reveal-text" style="transition-delay: 0.26s;">
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white font-mono font-bold text-xs flex items-center justify-center mb-3 clay-badge-cyan">04</div>
-                    <h3 class="font-display text-sm font-bold text-slate-900 mb-1.5">Lập trình thuật toán thông minh</h3>
+                    <h3 class="font-display text-sm font-bold text-slate-900 mb-1.5 card-title-anim">Lập trình thuật toán thông minh</h3>
                     <p class="text-slate-700 text-xs leading-relaxed">
                         Viết chương trình trên Arduino Mega kết hợp thuật toán xử lý tín hiệu đa cảm biến và ra quyết định thông minh (AI logic) giúp xe tự động bám làn đường, phát hiện và tính toán hướng né tránh vật cản tối ưu.
                     </p>
                 </div>
 
-                <div class="clay-card-3d rounded-2xl p-4 flex flex-col md:col-span-2 lg:col-span-1">
+                <div class="clay-card-3d rounded-2xl p-4 flex flex-col md:col-span-2 lg:col-span-1 reveal-text" style="transition-delay: 0.33s;">
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-mono font-bold text-xs flex items-center justify-center mb-3 clay-badge-3d">05</div>
-                    <h3 class="font-display text-sm font-bold text-slate-900 mb-1.5">Chạy thử &amp; Hoàn thiện</h3>
+                    <h3 class="font-display text-sm font-bold text-slate-900 mb-1.5 card-title-anim">Chạy thử &amp; Hoàn thiện</h3>
                     <p class="text-slate-700 text-xs leading-relaxed">
                         Kiểm thử thực tế trên sa bàn có vạch kẻ và chướng ngại vật, tinh chỉnh thông số tốc độ và hoàn thiện poster thuyết trình.
                     </p>
                 </div>
             </div>
 
-            <!-- [4 ẢNH NGANG QUY TRÌNH]: Thay thuộc tính src="" ở từng ảnh để đổi hình minh họa -->
+            <!-- 4 ẢNH NGANG QUY TRÌNH -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
-                <!-- Ảnh 1: Chuẩn bị vật liệu & linh kiện -->
-                <div class="clay-card-3d rounded-2xl p-3 flex flex-col bg-white">
+                <div class="clay-card-3d rounded-2xl p-3 flex flex-col bg-white reveal-text" style="transition-delay: 0.05s;">
                     <div class="flex items-center justify-between mb-2 px-1">
                         <span class="font-mono text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">ẢNH 01 • LINH KIỆN</span>
                         <span class="font-mono text-[10px] text-slate-500 font-semibold">Bước 1</span>
@@ -652,11 +796,10 @@
                             onerror="handleProcessPhotoFallback(this, 1)"
                         >
                     </div>
-                    <p class="mt-2 px-1 text-xs font-semibold text-slate-800">Chuẩn bị khung xe, cảm biến &amp; linh kiện</p>
+                    <p class="mt-2 px-1 text-xs font-semibold text-slate-800 card-title-anim">Chuẩn bị khung xe, cảm biến &amp; linh kiện</p>
                 </div>
 
-                <!-- Ảnh 2: Sơ đồ nối dây mạch Arduino Mega 2560 -->
-                <div class="clay-card-3d clay-card-cyan rounded-2xl p-3 flex flex-col bg-white">
+                <div class="clay-card-3d clay-card-cyan rounded-2xl p-3 flex flex-col bg-white reveal-text" style="transition-delay: 0.15s;">
                     <div class="flex items-center justify-between mb-2 px-1">
                         <span class="font-mono text-[10px] font-bold text-cyan-800 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-md">ẢNH 02 • SƠ ĐỒ MẠCH</span>
                         <span class="font-mono text-[10px] text-slate-500 font-semibold">Bước 2</span>
@@ -670,11 +813,10 @@
                             onerror="renderWiringDiagramFallback(this)"
                         >
                     </div>
-                    <p class="mt-2 px-1 text-xs font-semibold text-slate-800">Sơ đồ nối dây Mega 2560, L298N &amp; LM2596</p>
+                    <p class="mt-2 px-1 text-xs font-semibold text-slate-800 card-title-anim">Sơ đồ nối dây Mega 2560, L298N &amp; LM2596</p>
                 </div>
 
-                <!-- Ảnh 3: Lắp ráp khung xe & 4 động cơ -->
-                <div class="clay-card-3d rounded-2xl p-3 flex flex-col bg-white">
+                <div class="clay-card-3d rounded-2xl p-3 flex flex-col bg-white reveal-text" style="transition-delay: 0.25s;">
                     <div class="flex items-center justify-between mb-2 px-1">
                         <span class="font-mono text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">ẢNH 03 • LẮP RÁP</span>
                         <span class="font-mono text-[10px] text-slate-500 font-semibold">Bước 3</span>
@@ -688,11 +830,10 @@
                             onerror="handleProcessPhotoFallback(this, 3)"
                         >
                     </div>
-                    <p class="mt-2 px-1 text-xs font-semibold text-slate-800">Lắp khung xe, 4 động cơ vàng &amp; cảm biến</p>
+                    <p class="mt-2 px-1 text-xs font-semibold text-slate-800 card-title-anim">Lắp khung xe, 4 động cơ vàng &amp; cảm biến</p>
                 </div>
 
-                <!-- Ảnh 4: Lập trình & chạy thử sa bàn -->
-                <div class="clay-card-3d clay-card-cyan rounded-2xl p-3 flex flex-col bg-white">
+                <div class="clay-card-3d clay-card-cyan rounded-2xl p-3 flex flex-col bg-white reveal-text" style="transition-delay: 0.35s;">
                     <div class="flex items-center justify-between mb-2 px-1">
                         <span class="font-mono text-[10px] font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">ẢNH 04 • CHẠY THỬ</span>
                         <span class="font-mono text-[10px] text-slate-500 font-semibold">Bước 4–5</span>
@@ -709,7 +850,7 @@
                             class="w-full h-full object-cover"
                         ></video>
                     </div>
-                    <p class="mt-2 px-1 text-xs font-semibold text-slate-800">Nạp code AI Logic &amp; chạy thử sa bàn</p>
+                    <p class="mt-2 px-1 text-xs font-semibold text-slate-800 card-title-anim">Nạp code AI Logic &amp; chạy thử sa bàn</p>
                 </div>
 
             </div>
@@ -719,19 +860,18 @@
     <!-- MỤC 4 – LỊCH SỬ & NGUYÊN LÝ CÔNG NGHỆ + SƠ ĐỒ SENSOR FUSION 3D -->
     <section id="nguyen-ly" class="py-12 sm:py-16 iso-surface-bg border-b border-slate-200/80 scene-3d">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-8">
-                <span class="font-mono text-xs sm:text-sm font-bold text-cyan-700 uppercase tracking-wider">PHẦN 04 // SENSOR FUSION &amp; TỰ ĐỘNG HÓA</span>
-                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">4. LỊCH SỬ &amp; NGUYÊN LÝ CÔNG NGHỆ</h2>
+            <div class="max-w-3xl mb-8 reveal-text">
+                <span class="font-mono text-xs sm:text-sm font-bold text-cyan-700 uppercase tracking-wider scramble-on-scroll" data-text="PHẦN 04 // SENSOR FUSION & TỰ ĐỘNG HÓA">PHẦN 04 // SENSOR FUSION &amp; TỰ ĐỘNG HÓA</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 heading-laser-bar">4. LỊCH SỬ &amp; NGUYÊN LÝ CÔNG NGHỆ</h2>
             </div>
 
-            <div class="clay-card-3d rounded-2xl p-6 sm:p-7 mb-7">
+            <div class="clay-card-3d rounded-2xl p-6 sm:p-7 mb-7 reveal-text">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div class="lg:col-span-8">
                         <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
                             Sự ra đời của xe tự hành là bước tiến quan trọng của ngành tự động hóa và trí tuệ nhân tạo hiện đại. Từ những mẫu xe tự động đi theo đường dẫn từ tính đơn giản vào giữa thế kỷ 20, công nghệ ngày nay đã phát triển thành các hệ thống robot tự hành thông minh có khả năng kết hợp dữ liệu từ nhiều loại cảm biến khác nhau (Sensor Fusion). Trên mô hình này, việc kết hợp cảm biến dò line TCRT-5000 (xác định lộ trình), cảm biến siêu âm (nhận diện chướng ngại vật) cùng bộ não Arduino Mega cho phép xe tự phân tích tình huống môi trường và đưa ra quyết định chuyển hướng chính xác mà không cần sự can thiệp của con người.
                         </p>
                     </div>
-                    <!-- [ẢNH MINH HỌA AGV / TỰ ĐỘNG HÓA]: Thay src="" để đổi ảnh -->
                     <div class="lg:col-span-4">
                         <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3">
                             <img
@@ -750,7 +890,7 @@
             </div>
 
             <!-- SƠ ĐỒ SENSOR FUSION DẠNG CÁC KHỐI MODULE 3D -->
-            <div id="sensor-fusion-3d-box" class="clay-card-3d clay-card-cyan rounded-2xl p-5 sm:p-7 bg-gradient-to-b from-slate-50/90 to-white">
+            <div id="sensor-fusion-3d-box" class="clay-card-3d clay-card-cyan rounded-2xl p-5 sm:p-7 bg-gradient-to-b from-slate-50/90 to-white reveal-text">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200/80">
                     <div>
                         <span class="font-mono text-xs font-bold text-indigo-700 uppercase tracking-wider">
@@ -846,31 +986,31 @@
 
                 <div class="mt-4 rounded-xl bg-cyan-50/90 border border-cyan-200/80 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
                     <div class="flex items-center gap-2.5 text-slate-800">
-                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-600 shrink-0"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-600 shrink-0 animate-ping"></span>
                         <span id="fusion-status-text">
                             <strong>Luồng Dò Line TCRT-5000:</strong> Cảm biến hồng ngoại xác định lộ trình line → Arduino Mega tính sai số → L298 điều khiển 4 động cơ bám làn mượt mà.
                         </span>
                     </div>
-                    <span class="font-mono text-xs font-bold text-cyan-800 shrink-0">SENSOR FUSION • 3D</span>
+                    <span class="font-mono text-xs font-bold text-cyan-800 shrink-0 anim-cursor">SENSOR FUSION • 3D</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SA BÀN MÔ PHỎNG TƯƠNG TÁC (TỐC ĐỘ CỐ ĐỊNH 150) -->
+    <!-- SA BÀN MÔ PHỎNG TƯƠNG TÁC -->
     <section id="mo-phong" class="py-12 sm:py-16 bg-white border-b border-slate-200/80 scene-3d">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-6 reveal-text">
                 <div>
-                    <span class="font-mono text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider">THỰC NGHIỆM TRỰC QUAN • CONTROL CONSOLE</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">SA BÀN MÔ PHỎNG TƯƠNG TÁC</h2>
+                    <span class="font-mono text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider scramble-on-scroll" data-text="THỰC NGHIỆM TRỰC QUAN • CONTROL CONSOLE">THỰC NGHIỆM TRỰC QUAN • CONTROL CONSOLE</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 heading-laser-bar">SA BÀN MÔ PHỎNG TƯƠNG TÁC</h2>
                 </div>
                 <p class="text-slate-600 text-xs sm:text-sm">
                     Tốc độ cố định <strong>150 / 255 PWM</strong> • Chạm hoặc nhấp vào sa bàn để đặt vật cản.
                 </p>
             </div>
 
-            <div class="console-bezel rounded-2xl p-3.5 sm:p-5">
+            <div class="console-bezel rounded-2xl p-3.5 sm:p-5 reveal-text">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200/90 text-[11px] font-mono">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white font-bold">NAV-01</span>
@@ -944,13 +1084,14 @@
     <!-- MỤC 5 – Ý NGHĨA -->
     <section id="y-nghia" class="py-12 sm:py-16 iso-surface-bg scene-3d">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-8">
-                <span class="font-mono text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider">PHẦN 05 // GIÁ TRỊ GIÁO DỤC &amp; ỨNG DỤNG</span>
-                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">5. Ý NGHĨA</h2>
+            <div class="max-w-3xl mb-8 reveal-text">
+                <span class="font-mono text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider scramble-on-scroll" data-text="PHẦN 05 // GIÁ TRỊ GIÁO DỤC & ỨNG DỤNG">PHẦN 05 // GIÁ TRỊ GIÁO DỤC &amp; ỨNG DỤNG</span>
+                <br>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 heading-laser-bar">5. Ý NGHĨA</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="clay-card-3d rounded-2xl p-5 sm:p-6 flex items-start gap-4">
+                <div class="clay-card-3d rounded-2xl p-5 sm:p-6 flex items-start gap-4 reveal-text" style="transition-delay: 0.05s;">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shrink-0 mt-0.5 clay-badge-3d">
                         <i class="fa-solid fa-car-side text-sm"></i>
                     </div>
@@ -959,7 +1100,7 @@
                     </p>
                 </div>
 
-                <div class="clay-card-3d clay-card-cyan rounded-2xl p-5 sm:p-6 flex items-start gap-4">
+                <div class="clay-card-3d clay-card-cyan rounded-2xl p-5 sm:p-6 flex items-start gap-4 reveal-text" style="transition-delay: 0.15s;">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white flex items-center justify-center shrink-0 mt-0.5 clay-badge-cyan">
                         <i class="fa-solid fa-atom text-sm"></i>
                     </div>
@@ -968,7 +1109,7 @@
                     </p>
                 </div>
 
-                <div class="clay-card-3d clay-card-cyan rounded-2xl p-5 sm:p-6 flex items-start gap-4">
+                <div class="clay-card-3d clay-card-cyan rounded-2xl p-5 sm:p-6 flex items-start gap-4 reveal-text" style="transition-delay: 0.25s;">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white flex items-center justify-center shrink-0 mt-0.5 clay-badge-cyan">
                         <i class="fa-solid fa-users-gear text-sm"></i>
                     </div>
@@ -977,7 +1118,7 @@
                     </p>
                 </div>
 
-                <div class="clay-card-3d rounded-2xl p-5 sm:p-6 flex items-start gap-4">
+                <div class="clay-card-3d rounded-2xl p-5 sm:p-6 flex items-start gap-4 reveal-text" style="transition-delay: 0.35s;">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shrink-0 mt-0.5 clay-badge-3d">
                         <i class="fa-solid fa-warehouse text-sm"></i>
                     </div>
@@ -993,7 +1134,7 @@
     <footer class="bg-slate-50 border-t border-slate-200 py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
             <div class="font-semibold text-slate-800 text-center sm:text-left">
-                Dự án STEM / Robotics: <span class="text-blue-700 font-bold">XE TỰ HÀNH THÔNG MINH TRÁNH VẬT CẢN &amp; DÒ LINE</span>
+                Dự án STEM / Robotics: <span class="anim-gradient-text font-bold">XE TỰ HÀNH THÔNG MINH TRÁNH VẬT CẢN &amp; DÒ LINE</span>
             </div>
             <div class="font-mono text-xs text-slate-500 text-center sm:text-right">
                 Arduino Mega 2560 • L298N • HC-SR04 • TCRT-5000L • PWM 150
@@ -1002,6 +1143,57 @@
     </footer>
 
     <script>
+        // =========================================================================
+        // 0. ENGINE HIỆU ỨNG CHỮ ĐỘNG (SCRAMBLE DECODE & SCROLL REVEAL)
+        // =========================================================================
+        const scrambleChars = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ#/<>';
+
+        function runScrambleEffect(el) {
+            if (!el || el.dataset.scrambling === '1') return;
+            const targetText = el.getAttribute('data-text') || el.textContent.trim();
+            el.dataset.scrambling = '1';
+            let iteration = 0;
+
+            const interval = setInterval(() => {
+                el.textContent = targetText
+                    .split('')
+                    .map((char, index) => {
+                        if (char === ' ' || char === '/' || char === '•' || char === ':') return char;
+                        if (index < iteration) return targetText[index];
+                        return scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+                    })
+                    .join('');
+
+                if (iteration >= targetText.length) {
+                    clearInterval(interval);
+                    el.textContent = targetText;
+                    el.dataset.scrambling = '0';
+                }
+                iteration += 1.2;
+            }, 24);
+        }
+
+        // Chạy hiệu ứng giải mã chữ ngay khi tải trang cho phần đầu
+        document.querySelectorAll('.scramble-text').forEach((el, idx) => {
+            setTimeout(() => runScrambleEffect(el), 150 + idx * 120);
+        });
+
+        // Quan sát khi người dùng cuộn trang để kích hoạt chữ trượt lên + giải mã chữ
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    const scrambleEl = entry.target.querySelector('.scramble-on-scroll');
+                    if (scrambleEl && !scrambleEl.dataset.done) {
+                        scrambleEl.dataset.done = '1';
+                        runScrambleEffect(scrambleEl);
+                    }
+                }
+            });
+        }, { threshold: 0.14 });
+
+        document.querySelectorAll('.reveal-text').forEach((el) => revealObserver.observe(el));
+
         // =========================================================================
         // 1. CHẾ ĐỘ POSTER & MENU ĐIỀU HƯỚNG MOBILE
         // =========================================================================
@@ -1021,7 +1213,7 @@
         }
 
         // =========================================================================
-        // 2. [THAY ẢNH DỰ PHÒNG]: Đổi link/SVG dự phòng nếu ảnh ngoài lỗi mạng
+        // 2. ẢNH DỰ PHÒNG
         // =========================================================================
         const partFallbackSvgData = {
             1: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#F8FAFC"/><rect x="80" y="70" width="480" height="220" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><rect x="130" y="110" width="110" height="50" rx="8" fill="#F59E0B"/><rect x="400" y="110" width="110" height="50" rx="8" fill="#F59E0B"/><rect x="130" y="200" width="110" height="50" rx="8" fill="#F59E0B"/><rect x="400" y="200" width="110" height="50" rx="8" fill="#F59E0B"/><text x="320" y="185" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#0F172A">4 DONG CO GIAM TOC VANG + 4 BANH XE</text></svg>`),
@@ -1036,13 +1228,6 @@
             imgEl.src = partFallbackSvgData[partId] || 'https://placehold.co/640x360/F1F5F9/0F172A?text=STEM+Robotics';
         }
 
-        function handleStep3PhotoFallback(imgEl) {
-            if (!imgEl || imgEl.dataset.fallbackApplied) return;
-            imgEl.dataset.fallbackApplied = '1';
-            imgEl.src = 'https://placehold.co/800x420/F8FAFC/0F172A?text=Lap+Khung+Xe+4WD+%2B+4+Dong+Co+Vang+%2B+Mach+L298N';
-        }
-
-        // [ẢNH DỰ PHÒNG 4 ẢNH QUY TRÌNH]: Đổi nhãn dự phòng nếu ảnh ngoài không tải được
         function handleProcessPhotoFallback(imgEl, slotIndex) {
             if (!imgEl || imgEl.dataset.fallbackApplied) return;
             imgEl.dataset.fallbackApplied = '1';
@@ -1060,213 +1245,8 @@
             imgEl.src = 'https://placehold.co/640x320/F8FAFC/0E7490?text=AGV+%26+Sensor+Fusion+3D';
         }
 
-        // Chuyển đổi 4 khung Bộ phận chính giữa Ảnh thực tế và 3D SVG
-        document.querySelectorAll('[data-part-view]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const partId = btn.getAttribute('data-part-view');
-                const viewMode = btn.getAttribute('data-view');
-                const card = document.querySelector(`[data-part-card="${partId}"]`);
-                if (!card) return;
-
-                card.querySelector(`[data-part-photo="${partId}"]`)?.classList.toggle('hidden', viewMode === 'svg');
-                card.querySelector(`[data-part-svg="${partId}"]`)?.classList.toggle('hidden', viewMode !== 'svg');
-
-                card.querySelectorAll(`[data-part-view="${partId}"]`).forEach((b) => {
-                    const active = b.getAttribute('data-view') === viewMode;
-                    b.className = active
-                        ? 'px-1.5 py-0.5 rounded-md bg-blue-600 text-white font-mono text-[9px] font-bold cursor-pointer'
-                        : 'px-1.5 py-0.5 rounded-md text-slate-600 font-mono text-[9px] font-bold cursor-pointer';
-                });
-            });
-        });
-
-        // Chuyển đổi Bước 3 giữa Ảnh thực tế và 3D SVG
-        const step3PhotoBox = document.getElementById('step3-photo-box');
-        const step3SvgBox = document.getElementById('step3-svg-box');
-        document.querySelectorAll('[data-step3-view]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const mode = btn.getAttribute('data-step3-view');
-                step3PhotoBox?.classList.toggle('hidden', mode === 'svg');
-                step3SvgBox?.classList.toggle('hidden', mode !== 'svg');
-                document.querySelectorAll('[data-step3-view]').forEach((b) => {
-                    const isSel = b.getAttribute('data-step3-view') === mode;
-                    b.className = isSel
-                        ? 'px-1.5 py-0.5 rounded bg-blue-600 text-white font-mono text-[9px] font-bold cursor-pointer'
-                        : 'px-1.5 py-0.5 rounded text-slate-600 font-mono text-[9px] font-bold cursor-pointer';
-                });
-            });
-        });
-
         // =========================================================================
-        // 3. [THAM SỐ MÔ PHỎNG]: FIXED_PWM_SPEED cố định 150 / 255 PWM
-        // =========================================================================
-        const videoCatalog = {
-            hardware: {
-                title: 'Bước 1–2: Hướng dẫn lắp ráp phần cứng & sơ đồ chân Arduino Mega',
-                videoId: 'nzZRsMbKrvo',
-                watchUrl: 'https://www.youtube.com/watch?v=nzZRsMbKrvo',
-                caption: 'Video hướng dẫn chuẩn bị linh kiện, sơ đồ chân nối dây Arduino Mega 2560, cầu H L298N, hạ áp LM2596 và cảm biến.'
-            },
-            wiring: {
-                title: 'Bước 2: Thiết kế & đấu nối sơ đồ mạch nguồn 5V / L298N / Cảm biến',
-                videoId: 'h5jiFJaYCg0',
-                watchUrl: 'https://www.youtube.com/watch?v=h5jiFJaYCg0',
-                caption: 'Hướng dẫn phân chia nguồn điện, nối song song 2 motor trái / phải qua L298N và kết nối tín hiệu cảm biến.'
-            },
-            assembly: {
-                title: 'Bước 3: Thao tác lắp ráp khung xe, 4 động cơ giảm tốc vàng & mạch điều khiển',
-                videoId: 'etVX0XkBX4o',
-                watchUrl: 'https://www.youtube.com/watch?v=etVX0XkBX4o',
-                caption: 'Minh họa cố định động cơ vàng, bánh xe, cảm biến siêu âm đầu xe, TCRT-5000L gầm xe và công tắc nguồn On/Off.'
-            },
-            testing: {
-                title: 'Bước 4–5: Thực nghiệm xe dò line & tránh vật cản trên sa bàn (PWM 150)',
-                videoId: 'NsEfamcjgF8',
-                watchUrl: 'https://www.youtube.com/watch?v=NsEfamcjgF8',
-                caption: 'Video chạy thử thực tế xe tự hành bám line và tránh vật cản trên sa bàn ở mức tốc độ cố định 150 / 255 PWM.'
-            }
-        };
-
-        const processMilestones = [
-            { seconds: 15, title: 'Mốc 1: Lắp ráp cơ khí & đấu dây', desc: 'Cố định 4 động cơ giảm tốc vàng lên khung xe, đấu nối mạch hạ áp 5V, mạch cầu H L298N, cảm biến dò line TCRT-5000L (D30–D34) và cảm biến siêu âm HC-SR04 (D40–D41).' },
-            { seconds: 100, title: 'Mốc 2: Nạp code Arduino Mega & AI Logic', desc: 'Nạp chương trình xử lý tín hiệu đa cảm biến (Sensor Fusion) lên Arduino Mega 2560 để xe tự động bám làn đường và tính toán hướng né tránh vật cản.' },
-            { seconds: 190, title: 'Mốc 3: Cân chỉnh cảm biến TCRT-5000L & HC-SR04', desc: 'Kiểm tra khoảng cách cảm biến hồng ngoại so với mặt sa bàn có vạch line và tinh chỉnh ngưỡng khoảng cách phát hiện vật cản phía trước của cảm biến siêu âm.' },
-            { seconds: 265, title: 'Mốc 4: Chạy thử thực tế trên sa bàn (tốc độ cố định 150 / 255 PWM)', desc: 'Vận hành xe tự hành liên tục trên sa bàn ở tốc độ cố định 150 / 255 PWM, quan sát khả năng bám line ổn định và né tránh vật cản chính xác.' }
-        ];
-
-        let currentMilestoneIdx = 3;
-
-        function embedYoutubeInContainer(containerEl, videoId, startSec = 0, titleText = 'Video STEM') {
-            if (!containerEl) return;
-            const safeStart = Math.max(0, Number(startSec) || 0);
-            const embedUrl = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?start=${safeStart}&rel=0&modestbranding=1`;
-            containerEl.innerHTML = `<iframe class="w-full h-full" src="${embedUrl}" title="${titleText}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-        }
-
-        document.querySelectorAll('[data-play-video]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const key = btn.getAttribute('data-play-video');
-                const info = videoCatalog[key];
-                if (!info) return;
-                if (key === 'hardware') embedYoutubeInContainer(document.getElementById('inline-video-box-step12'), info.videoId, 0, info.title);
-                if (key === 'assembly') embedYoutubeInContainer(document.getElementById('inline-video-box-step3'), info.videoId, 0, info.title);
-            });
-        });
-
-        function selectMilestone(idx, playInlineVideo = false) {
-            const safeIdx = Math.min(Math.max(0, Number(idx) || 0), processMilestones.length - 1);
-            currentMilestoneIdx = safeIdx;
-            const ms = processMilestones[safeIdx];
-
-            const titleEl = document.getElementById('step5-active-milestone-title');
-            const descEl = document.getElementById('step5-milestone-desc');
-            if (titleEl) titleEl.textContent = ms.title;
-            if (descEl) descEl.textContent = ms.desc;
-
-            document.querySelectorAll('.milestone-btn').forEach((btn, i) => {
-                const active = i === safeIdx;
-                btn.className = active
-                    ? 'milestone-btn text-left p-2.5 rounded-xl bg-blue-50/80 border border-blue-400 transition cursor-pointer'
-                    : 'milestone-btn text-left p-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 transition cursor-pointer';
-                const badge = btn.querySelector('span');
-                if (badge) {
-                    badge.className = active
-                        ? 'px-1.5 py-0.5 rounded bg-blue-600 text-white font-mono text-[10px] font-bold'
-                        : 'px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 font-mono text-[10px] font-bold';
-                }
-            });
-
-            document.querySelectorAll('.modal-milestone-btn').forEach((btn, i) => {
-                const active = i === safeIdx;
-                btn.className = active
-                    ? 'modal-milestone-btn p-2.5 rounded-xl bg-blue-50 border border-blue-400 text-left transition cursor-pointer'
-                    : 'modal-milestone-btn p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-left transition cursor-pointer';
-            });
-
-            if (playInlineVideo) {
-                embedYoutubeInContainer(document.getElementById('step5-video-stage'), videoCatalog.testing.videoId, ms.seconds, ms.title);
-            }
-        }
-
-        document.querySelectorAll('[data-milestone-index]').forEach((btn) => {
-            btn.addEventListener('click', () => selectMilestone(btn.getAttribute('data-milestone-index'), true));
-        });
-
-        document.getElementById('btn-step5-play-inline')?.addEventListener('click', () => selectMilestone(currentMilestoneIdx, true));
-
-        // Modal trình chiếu video & sơ đồ nối dây
-        const mediaModalBackdrop = document.getElementById('media-modal-backdrop');
-        const modalPlayerContainer = document.getElementById('modal-player-container');
-        const modalDiagramContainer = document.getElementById('modal-diagram-container');
-        const modalTitleEl = document.getElementById('media-modal-title');
-        const modalCaptionEl = document.getElementById('modal-media-caption');
-        const modalExternalLink = document.getElementById('modal-external-yt-link');
-
-        function renderModalTab(tabKey, startSeconds = null) {
-            document.querySelectorAll('.modal-switch-btn').forEach((btn) => {
-                const isActive = btn.getAttribute('data-modal-switch') === tabKey;
-                btn.className = isActive
-                    ? 'modal-switch-btn px-3 py-1.5 rounded-xl bg-blue-600 text-white font-mono text-xs font-bold transition cursor-pointer'
-                    : 'modal-switch-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-mono text-xs font-bold transition cursor-pointer';
-            });
-
-            if (tabKey === 'diagram') {
-                modalPlayerContainer?.classList.add('hidden');
-                modalDiagramContainer?.classList.remove('hidden');
-                if (modalTitleEl) modalTitleEl.textContent = 'Sơ đồ nối dây - Xe dò line 5 mắt + tránh vật cản (Arduino Mega 2560)';
-                if (modalCaptionEl) modalCaptionEl.textContent = 'Sơ đồ chi tiết PIN 7.4V–12V, bộ hạ áp LM2596 chỉnh 5V, mạch cầu H L298N (2 motor TRÁI & 2 motor PHẢI song song), TCRT5000L (D30–D34) và HC-SR04 (D40–D41).';
-                return;
-            }
-
-            modalDiagramContainer?.classList.add('hidden');
-            modalPlayerContainer?.classList.remove('hidden');
-
-            const info = videoCatalog[tabKey] || videoCatalog.testing;
-            const sec = startSeconds !== null ? startSeconds : (tabKey === 'testing' ? processMilestones[currentMilestoneIdx].seconds : 0);
-
-            if (modalTitleEl) modalTitleEl.textContent = info.title;
-            if (modalCaptionEl) modalCaptionEl.textContent = tabKey === 'testing' ? `${processMilestones[currentMilestoneIdx].title} — ${processMilestones[currentMilestoneIdx].desc}` : info.caption;
-            if (modalExternalLink) modalExternalLink.href = info.watchUrl;
-
-            embedYoutubeInContainer(modalPlayerContainer, info.videoId, sec, info.title);
-        }
-
-        function openMediaModal(tabKey = 'testing', startSeconds = null) {
-            if (!mediaModalBackdrop) return;
-            mediaModalBackdrop.classList.remove('hidden');
-            renderModalTab(tabKey, startSeconds);
-        }
-
-        function closeMediaModal() {
-            if (!mediaModalBackdrop) return;
-            mediaModalBackdrop.classList.add('hidden');
-            if (modalPlayerContainer) modalPlayerContainer.innerHTML = '';
-        }
-
-        document.querySelectorAll('[data-open-modal-video]').forEach((btn) => {
-            btn.addEventListener('click', () => openMediaModal(btn.getAttribute('data-open-modal-video') || 'testing'));
-        });
-        document.querySelectorAll('[data-open-wiring-modal], #btn-open-wiring-quick, #wiring-diagram-step1').forEach((el) => {
-            el.addEventListener('click', () => openMediaModal('diagram'));
-        });
-        document.querySelectorAll('[data-modal-switch]').forEach((btn) => {
-            btn.addEventListener('click', () => renderModalTab(btn.getAttribute('data-modal-switch')));
-        });
-        document.querySelectorAll('[data-modal-milestone]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const idx = Number(btn.getAttribute('data-modal-milestone') || 0);
-                selectMilestone(idx, false);
-                renderModalTab('testing', processMilestones[idx].seconds);
-            });
-        });
-
-        document.getElementById('btn-close-media-modal')?.addEventListener('click', closeMediaModal);
-        mediaModalBackdrop?.addEventListener('click', (e) => {
-            if (e.target === mediaModalBackdrop) closeMediaModal();
-        });
-
-        // =========================================================================
-        // 4. TƯƠNG TÁC SƠ ĐỒ SENSOR FUSION 3D
+        // 3. TƯƠNG TÁC SƠ ĐỒ SENSOR FUSION 3D
         // =========================================================================
         const fusionBox = document.getElementById('sensor-fusion-3d-box');
         const btnFusionLine = document.getElementById('btn-fusion-mode-line');
@@ -1299,7 +1279,7 @@
         });
 
         // =========================================================================
-        // 5. [THAM SỐ MÔ PHỎNG]: FIXED_PWM_SPEED cố định 150 / 255 PWM
+        // 4. SA BÀN MÔ PHỎNG TƯƠNG TÁC (TỐC ĐỘ CỐ ĐỊNH 150)
         // =========================================================================
         const canvas = document.getElementById('simCanvas');
         const wrapper = document.getElementById('canvas-wrapper');
