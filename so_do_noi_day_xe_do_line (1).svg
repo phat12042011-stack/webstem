@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Sơ đồ nối dây xe dò line 5 mắt + tránh vật cản - Arduino Mega 2560</title>
+<rect width="1200" height="780" fill="#ffffff"/>
+<text x="40" y="32" font-size="19" font-weight="bold" fill="#1a1a1a">Sơ đồ nối dây - Xe dò line 5 mắt + tránh vật cản (Arduino Mega 2560)</text>
+
+<rect x="510" y="380" width="400" height="230" rx="8" fill="#0a8a94" stroke="#05565c" stroke-width="2"/>
+<rect x="490" y="408" width="48" height="48" fill="#c8cdd2" stroke="#868c93" stroke-width="1.5"/>
+<rect x="490" y="518" width="48" height="50" rx="3" fill="#222222" stroke="#000000"/>
+<rect x="514" y="378" width="180" height="16" rx="2" fill="#1a1a1a"/>
+<rect x="896" y="382" width="16" height="226" rx="2" fill="#1a1a1a"/>
+<rect x="526" y="598" width="60" height="16" rx="2" fill="#1a1a1a"/>
+<rect x="650" y="480" width="64" height="64" rx="3" fill="#1f1f1f" stroke="#000000"/>
+<text x="682" y="508" font-size="10" fill="#dddddd" text-anchor="middle">ATmega</text>
+<text x="682" y="522" font-size="10" fill="#dddddd" text-anchor="middle">2560</text>
+<text x="720" y="452" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">ARDUINO MEGA 2560</text>
+<g font-size="11" fill="#ffffff" text-anchor="middle">
+<text x="524" y="410">GND</text><text x="550" y="410">D5</text><text x="576" y="410">D6</text><text x="602" y="410">D7</text><text x="628" y="410">D8</text><text x="654" y="410">D9</text><text x="680" y="410">D10</text>
+<text x="540" y="592">5V</text><text x="570" y="592">GND</text>
+</g>
+<g font-size="10" fill="#ffe08a" text-anchor="middle"><text x="550" y="424">PWM</text><text x="680" y="424">PWM</text></g>
+<g font-size="11" fill="#ffffff" text-anchor="end">
+<text x="892" y="396">5V</text><text x="892" y="416">D30</text><text x="892" y="436">D31</text><text x="892" y="456">D32</text><text x="892" y="476">D33</text><text x="892" y="496">D34</text><text x="892" y="516">GND</text><text x="892" y="542">5V</text><text x="892" y="562">D40</text><text x="892" y="582">D41</text><text x="892" y="602">GND</text>
+</g>
+
+<rect x="420" y="50" width="280" height="190" rx="6" fill="#c1272d" stroke="#7a1418" stroke-width="2"/>
+<rect x="400" y="84" width="22" height="64" rx="2" fill="#2563c9" stroke="#14408a"/>
+<rect x="698" y="84" width="22" height="64" rx="2" fill="#2563c9" stroke="#14408a"/>
+<rect x="505" y="72" width="110" height="72" fill="#2a2a2a" stroke="#000000"/>
+<g stroke="#666666" stroke-width="2"><line x1="520" y1="78" x2="520" y2="140"/><line x1="535" y1="78" x2="535" y2="140"/><line x1="550" y1="78" x2="550" y2="140"/><line x1="565" y1="78" x2="565" y2="140"/><line x1="580" y1="78" x2="580" y2="140"/><line x1="595" y1="78" x2="595" y2="140"/></g>
+<text x="560" y="176" font-size="17" font-weight="bold" fill="#ffffff" text-anchor="middle">L298N</text>
+<text x="560" y="200" font-size="11" fill="#ffffff" text-anchor="middle">5V để trống - giữ jumper 5V-EN</text>
+<rect x="430" y="230" width="88" height="22" rx="2" fill="#2563c9" stroke="#14408a"/>
+<rect x="538" y="232" width="156" height="16" rx="2" fill="#1a1a1a"/>
+<g font-size="11" fill="#ffffff">
+<text x="430" y="104">OUT1</text><text x="430" y="134">OUT2</text>
+<text x="690" y="104" text-anchor="end">OUT3</text><text x="690" y="134" text-anchor="end">OUT4</text>
+</g>
+<g font-size="11" fill="#ffffff" text-anchor="middle">
+<text x="442" y="222">12V</text><text x="472" y="222">GND</text><text x="502" y="222">5V</text>
+<text x="550" y="222">ENA</text><text x="576" y="222">IN1</text><text x="602" y="222">IN2</text><text x="628" y="222">IN3</text><text x="654" y="222">IN4</text><text x="680" y="222">ENB</text>
+</g>
+
+<g fill="#f5c518" stroke="#a67c00" stroke-width="1.5">
+<rect x="110" y="90" width="90" height="60" rx="8"/><rect x="230" y="90" width="90" height="60" rx="8"/>
+<rect x="820" y="90" width="90" height="60" rx="8"/><rect x="940" y="90" width="90" height="60" rx="8"/>
+</g>
+<g fill="#9aa0a6" stroke="#5f6368" stroke-width="1.5">
+<circle cx="155" cy="120" r="17"/><circle cx="275" cy="120" r="17"/><circle cx="865" cy="120" r="17"/><circle cx="985" cy="120" r="17"/>
+</g>
+<g font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">
+<text x="155" y="124">M1</text><text x="275" y="124">M2</text><text x="865" y="124">M3</text><text x="985" y="124">M4</text>
+</g>
+<g font-size="12" fill="#333333" text-anchor="middle">
+<text x="235" y="206">2 motor TRÁI (nối song song)</text>
+<text x="925" y="206">2 motor PHẢI (nối song song)</text>
+</g>
+
+<rect x="40" y="262" width="110" height="86" rx="6" fill="#2b2b2b" stroke="#000000" stroke-width="1.5"/>
+<rect x="150" y="278" width="10" height="14" fill="#d62828"/>
+<rect x="150" y="303" width="10" height="14" fill="#151515"/>
+<text x="92" y="298" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">PIN</text>
+<text x="92" y="318" font-size="12" fill="#ffffff" text-anchor="middle">7.4V - 12V</text>
+<text x="140" y="289" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="end">+</text>
+<text x="140" y="314" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="end">-</text>
+
+<rect x="220" y="420" width="180" height="96" rx="6" fill="#1e56b8" stroke="#123b82" stroke-width="2"/>
+<rect x="256" y="432" width="34" height="34" fill="#2a6fdb" stroke="#123b82"/>
+<circle cx="273" cy="449" r="9" fill="#c9ced3" stroke="#5f6368"/>
+<line x1="267" y1="449" x2="279" y2="449" stroke="#5f6368" stroke-width="2"/>
+<circle cx="335" cy="462" r="22" fill="#b9b9b9" stroke="#666666" stroke-width="1.5"/>
+<circle cx="335" cy="462" r="10" fill="#333333"/>
+<text x="310" y="508" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">LM2596 (chỉnh 5V)</text>
+<g font-size="11" fill="#ffffff"><text x="228" y="449">IN-</text><text x="228" y="479">IN+</text></g>
+<g font-size="11" fill="#ffffff" text-anchor="end"><text x="392" y="449">OUT+</text><text x="392" y="479">OUT-</text></g>
+<text x="220" y="534" font-size="11" fill="#444444">Vặn biến trở cho OUT = 5.0V</text>
+
+<rect x="1000" y="372" width="140" height="160" rx="5" fill="#23408f" stroke="#142a63" stroke-width="2"/>
+<rect x="994" y="382" width="14" height="140" rx="2" fill="#1a1a1a"/>
+<g fill="#111111" stroke="#9aa0a6" stroke-width="1"><rect x="1116" y="406" width="16" height="12"/><rect x="1116" y="426" width="16" height="12"/><rect x="1116" y="446" width="16" height="12"/><rect x="1116" y="466" width="16" height="12"/><rect x="1116" y="486" width="16" height="12"/></g>
+<text x="1070" y="364" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Dò line 5 mắt TCRT5000L</text>
+<g font-size="11" fill="#ffffff"><text x="1014" y="396">VCC</text><text x="1014" y="416">OUT1</text><text x="1014" y="436">OUT2</text><text x="1014" y="456">OUT3</text><text x="1014" y="476">OUT4</text><text x="1014" y="496">OUT5</text><text x="1014" y="516">GND</text></g>
+<g font-size="11" fill="#444444"><text x="1000" y="548">OUT1 = ngoài cùng TRÁI</text><text x="1000" y="563">OUT5 = ngoài cùng PHẢI</text></g>
+
+<text x="1070" y="588" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Siêu âm HC-SR04</text>
+<rect x="1000" y="596" width="140" height="104" rx="5" fill="#1b5fa3" stroke="#0f3d6e" stroke-width="2"/>
+<rect x="994" y="602" width="14" height="82" rx="2" fill="#1a1a1a"/>
+<g fill="#d5d9de" stroke="#7a8087" stroke-width="2"><circle cx="1068" cy="652" r="19"/><circle cx="1114" cy="652" r="19"/></g>
+<g fill="#7a8087"><circle cx="1068" cy="652" r="9"/><circle cx="1114" cy="652" r="9"/></g>
+<g font-size="11" fill="#ffffff"><text x="1014" y="614">VCC</text><text x="1014" y="636">TRIG</text><text x="1014" y="658">ECHO</text><text x="1014" y="680">GND</text></g>
+
+<g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#d62828">
+<path d="M442 241 L442 285 L156 285"/>
+<path d="M175 285 L175 475 L220 475"/>
+<path d="M400 445 L440 445 L440 665 L540 665 L540 612"/>
+<path d="M904 392 L1001 392"/>
+<path d="M904 538 L984 538 L984 610 L1001 610"/>
+</g>
+<g stroke="#151515">
+<path d="M472 241 L472 310 L183 310 A8 8 0 0 0 167 310 L156 310"/>
+<path d="M472 310 L472 355 L524 355 L524 386"/>
+<path d="M205 310 L205 445 L220 445"/>
+<path d="M400 475 L420 475 L420 685 L570 685 L570 612"/>
+<path d="M904 512 L1001 512"/>
+<path d="M904 598 L930 598 L930 676 L1001 676"/>
+</g>
+<g stroke="#f2b705">
+<path d="M550 240 L550 386"/><path d="M576 240 L576 386"/><path d="M602 240 L602 386"/><path d="M628 240 L628 386"/><path d="M654 240 L654 386"/><path d="M680 240 L680 386"/>
+</g>
+<g stroke="#1f6feb">
+<path d="M411 100 L370 100 L370 60 L155 60 L155 90"/><path d="M275 60 L275 90"/>
+<path d="M411 130 L350 130 L350 180 L155 180 L155 150"/><path d="M275 180 L275 150"/>
+<path d="M709 100 L750 100 L750 60 L985 60 L985 90"/><path d="M865 60 L865 90"/>
+<path d="M709 130 L770 130 L770 180 L985 180 L985 150"/><path d="M865 180 L865 150"/>
+</g>
+<g stroke="#15a34a">
+<path d="M904 412 L1001 412"/><path d="M904 432 L1001 432"/><path d="M904 452 L1001 452"/><path d="M904 472 L1001 472"/><path d="M904 492 L1001 492"/>
+<path d="M904 558 L966 558 L966 632 L1001 632"/>
+<path d="M904 578 L948 578 L948 654 L1001 654"/>
+</g>
+</g>
+
+<g stroke="none">
+<circle cx="175" cy="285" r="4.5" fill="#d62828"/>
+<circle cx="472" cy="310" r="4.5" fill="#151515"/>
+<circle cx="205" cy="310" r="4.5" fill="#151515"/>
+<circle cx="275" cy="60" r="4.5" fill="#1f6feb"/><circle cx="275" cy="180" r="4.5" fill="#1f6feb"/>
+<circle cx="865" cy="60" r="4.5" fill="#1f6feb"/><circle cx="865" cy="180" r="4.5" fill="#1f6feb"/>
+</g>
+
+<g fill="#e9c46a" stroke="#9c7a1c" stroke-width="1">
+<circle cx="524" cy="386" r="3.5"/><circle cx="550" cy="386" r="3.5"/><circle cx="576" cy="386" r="3.5"/><circle cx="602" cy="386" r="3.5"/><circle cx="628" cy="386" r="3.5"/><circle cx="654" cy="386" r="3.5"/><circle cx="680" cy="386" r="3.5"/>
+<circle cx="540" cy="607" r="3.5"/><circle cx="570" cy="607" r="3.5"/>
+<circle cx="904" cy="392" r="3.5"/><circle cx="904" cy="412" r="3.5"/><circle cx="904" cy="432" r="3.5"/><circle cx="904" cy="452" r="3.5"/><circle cx="904" cy="472" r="3.5"/><circle cx="904" cy="492" r="3.5"/><circle cx="904" cy="512" r="3.5"/><circle cx="904" cy="538" r="3.5"/><circle cx="904" cy="558" r="3.5"/><circle cx="904" cy="578" r="3.5"/><circle cx="904" cy="598" r="3.5"/>
+<circle cx="550" cy="240" r="3.5"/><circle cx="576" cy="240" r="3.5"/><circle cx="602" cy="240" r="3.5"/><circle cx="628" cy="240" r="3.5"/><circle cx="654" cy="240" r="3.5"/><circle cx="680" cy="240" r="3.5"/>
+<circle cx="220" cy="445" r="4"/><circle cx="220" cy="475" r="4"/><circle cx="400" cy="445" r="4"/><circle cx="400" cy="475" r="4"/>
+<circle cx="1001" cy="392" r="3.5"/><circle cx="1001" cy="412" r="3.5"/><circle cx="1001" cy="432" r="3.5"/><circle cx="1001" cy="452" r="3.5"/><circle cx="1001" cy="472" r="3.5"/><circle cx="1001" cy="492" r="3.5"/><circle cx="1001" cy="512" r="3.5"/>
+<circle cx="1001" cy="610" r="3.5"/><circle cx="1001" cy="632" r="3.5"/><circle cx="1001" cy="654" r="3.5"/><circle cx="1001" cy="676" r="3.5"/>
+</g>
+<g fill="#d9dde2" stroke="#5f6368" stroke-width="1.5">
+<circle cx="411" cy="100" r="6"/><circle cx="411" cy="130" r="6"/><circle cx="709" cy="100" r="6"/><circle cx="709" cy="130" r="6"/>
+<circle cx="442" cy="241" r="6"/><circle cx="472" cy="241" r="6"/><circle cx="502" cy="241" r="6"/>
+</g>
+
+<rect x="40" y="562" width="360" height="168" rx="8" fill="#ffffff" stroke="#bbbbbb" stroke-width="1.5"/>
+<text x="56" y="584" font-size="13" font-weight="bold" fill="#1a1a1a">Chú thích màu dây</text>
+<g stroke-width="4" stroke-linecap="round">
+<line x1="56" y1="604" x2="96" y2="604" stroke="#d62828"/>
+<line x1="56" y1="626" x2="96" y2="626" stroke="#151515"/>
+<line x1="56" y1="648" x2="96" y2="648" stroke="#f2b705"/>
+<line x1="56" y1="670" x2="96" y2="670" stroke="#1f6feb"/>
+<line x1="56" y1="692" x2="96" y2="692" stroke="#15a34a"/>
+</g>
+<g font-size="12" fill="#222222">
+<text x="108" y="608">Đỏ = nguồn (+)</text>
+<text x="108" y="630">Đen = GND (nối chung)</text>
+<text x="108" y="652">Vàng = điều khiển motor (ENA, ENB, IN1-IN4)</text>
+<text x="108" y="674">Xanh dương = dây ra motor (OUT1-OUT4)</text>
+<text x="108" y="696">Xanh lá = tín hiệu cảm biến (dò line, siêu âm)</text>
+<text x="56" y="720" font-size="11" fill="#666666">Dây giao nhau không có chấm tròn = không nối với nhau</text>
+</g>
+<text x="600" y="765" font-size="11" fill="#666666" text-anchor="middle">Sơ đồ minh họa: vị trí chân được vẽ cho dễ nhìn, hãy đối chiếu theo nhãn chân in trên mạch.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmYTk4Y2VjNi00NzZjLTRiYWYtOTY1Zi0wMjRhODA3NDMyZWUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOYXvBo+akZuDIvfco0mpP0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkOWMxNWIyMi0zNjcwLTQ0ZTMtOTIyZS0yNDM3MDkwZGViMzdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopL+ffjMNEbY9v77zsEStGQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpN/6vD2SEM673W+DEOwCWTySTfC7ynV3XxTjjqT3dNWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBAJCp8nrG8mJ9CcaRoNmKUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIED02vs8oAms5/aLPn0Mp6jVWdBxt1k28leMZaSaYsWzZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTIVZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmZhOThjZWM2LTQ3NmMtNGJhZi05NjVmLTAyNGE4MDc0MzJlZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFiMzdhYWZmLWZkNzAtNGU5Zi1iNGUyLTMxMGM3NThhM2I1OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCk3/q8PZIQzrvdb4MQ7AJZPJJN8LvKdXdfFOOOpPd01aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg5BoHgYNb+ZEXKkip4VdJ8JCcLvASXVBeacZHxnhcrguiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggUYT/kNK6SiUEc2crEWZbOhZ1q2Q5x+m6XsXvUl3yQyZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLdtrJ0l2I+KEqKDDRmWdpzEkn4TBOXZIbigSWzaP9oKDssJFXSCsl3epfMlzNcOHYhkDULKOtkaSzxd15dQwQc=</c2pa:manifest></metadata></svg>
